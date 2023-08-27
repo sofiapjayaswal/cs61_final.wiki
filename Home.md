@@ -61,7 +61,7 @@ These results do not indicate a clear correlation between population density (de
 
 ## Analysis of Dataset
 
-### Process (Graph #1):
+### Graph #1 Process
 
 To analyze our database, we knew we wanted to create graphs and correlation charts to visualize relationships. Specifically, we decided to examine housing prices, house age, and ocean proximity. The first query we chose to plot was from `Milestone 1`:
 
@@ -73,13 +73,13 @@ To do this, we chose to use a Google Colab notebook with Python code structure. 
 <img width="887" alt="Screenshot 2023-08-25 at 11 47 36 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/8d23ac22-3c13-41eb-b83c-60e1e8604bbc">
 
 
-### Graph Analysis
+**Graph Analysis**
 
 There is a clear relationship present from the graph: as time progresses, more rooms arise on the block. Both total rooms and total bedrooms show this relationship (visible by the upward motion of the lines). This correlation makes sense when you look at the population of California from 1970-current (see graph below from this [source](https://www.macrotrends.net/states/california/population)). It makes sense that as the population increases, more housing needs to be provided to accommodate the influx of people. As more housing is generated, more rooms are constructed. 
 
 <img width="976" alt="Screenshot 2023-08-25 at 10 57 15 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/5fd476e6-8245-4ce2-b898-cde5a0a4715f">
 
-### Process (Graph #2):
+### Graph #2 Process
 
 Next, we decided to look at how ocean proximity affects housing prices. This graph was inspired from one of our queries from `Milestone 1`: 
 
@@ -90,17 +90,17 @@ We followed the same process described in the first graph to access the dataset.
 <img width="915" alt="Screenshot 2023-08-25 at 11 46 49 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/4b5849e5-aa78-40a6-a2ef-9d4beaca8dbe">
 
 
-### Graph Analysis
+**Graph Analysis**
 
 We were relatively surprised by the results of the graph. Our initial thought would be that the `near ocean` section would be th most expensive, however the `island` section was. This makes sense, however, when you factor in islands such as Catalina Island which is notorious for its expensive real estate. The `inland` section was the least expensive, which followed our predictions. 
 
-### Process (Map Visualization):
+### Map Visualization Process:
 
 During our research of various libraries to improve our visualizations, we found one called folium. [Folium](https://python-visualization.github.io/folium/modules.html) allows users to make interactive maps from their datasets. There were several other map visualization tools we attempted to use but Folium proved to be the most intuitive and have the most documentation. We access our data in the same way we did in the previous graph creation. We first used the `folium.Map()` function to create the map. This function took the approximate center of California (as coordinates), and the zoom setting which fit the state onto the screen. An issue we ran into was the size of our data. We were getting overflow errors when we tried to use the entire dataset, so we modulated down to 9,000 entries. This still provides an interesting and robust visualization of the data. We next looked specifically at the `median_housing_price` column, and set the color of the points depending on how expensive the houses were. We next used the `folium.CircleMarker()` function to plot the points. The code for this map is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing).
 
 <img width="951" alt="Screenshot 2023-08-25 at 11 45 00 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/53530506-f631-4132-ac05-354625ce6f65">
 
-### Map Analysis
+**Map Analysis**
 
 The map provided an interesting complement to our graphical results from Graph #2. Many of the more inland housing blocks are colored purple (<100,000 in median value), which supported our graphical results. Homes in Newport Beach and Beverly Hills predominantly fall within the higher-priced brackets, reflecting the premium real estate trends associated with these locations.
 
