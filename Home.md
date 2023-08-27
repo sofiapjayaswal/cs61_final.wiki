@@ -1,3 +1,9 @@
+# Project Summary 
+
+For our project, we chose to explore California house data by block. We used data from Kaggle (the full dataset is linked [here](https://www.kaggle.com/datasets/shibumohapatra/house-price)). Throughout our project, we learned a lot about how to use a database in various new ways: performing analytics, creating maps, running complex queries, and using various coding languages to enhance our project. For our final milestone, we used React to construct our page, as well as Python to perform analytics. Our final project page holds an interactive map the user can use to visualize California housing information. They can filter by various attributes from our dataset, such as median house value and ocean proximity. The user can also filter by areas in California (Northern, Central, and Southern) for ease of viewing. Our web page also features an analytical section which highlights our findings from our graphical analysis process. 
+
+
+
 # **Milestone 1**
 
 Dataset chosen: [Link to dataset](https://www.kaggle.com/datasets/shibumohapatra/house-price)
