@@ -81,9 +81,9 @@ There is a clear relationship present from the graph: as time progresses, more r
 
 ### Graph #2 Process
 
-Next, we decided to look at how ocean proximity affects housing prices. This graph was inspired from one of our queries from `Milestone 1`: 
+Next, we decided to look at how ocean proximity affects housing prices: 
 
-> Does ocean proximity or total rooms/bedrooms play a more significant role in the house value? Or are ocean proximity and total rooms/bedrooms directly related (are bigger houses located closer by the ocean)?
+> What is the correlation between house value and ocean proximity?
 
 We followed the same process described in the first graph to access the dataset. We then took the median of each option in the `median_housing_value` column (<1hr ocean, inland, island, near bay, near ocean). We then plotted the median house value on the y-axis and the ocean proximity on the x-axis. We chose to utilize a bar chart for easy visualization. The code for this graph is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing).
 
