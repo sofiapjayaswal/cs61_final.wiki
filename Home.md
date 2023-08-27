@@ -87,7 +87,7 @@ To analyze our database, we knew we wanted to create graphs and correlation char
 
 > In comparing the age of houses and total rooms, what relationship can we draw between the decade houses are built versus the size of the building?
 
-To do this, we chose to use a Google Colab notebook with Python code structure. Typically, we intended to use VS Code for this section, however were faced with difficulty when trying to grab the data from the GitHub page. The code for this graph is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing). Following various tutorials, we decided to utilize several libraries to construct our graphs. The first was `os`, which allowed us to access the dataset via the GitHub page.
+To do this, we chose to use a Google Colab notebook with Python code structure. Typically, we intended to use VS Code for this section, however were faced with difficulty when trying to grab the data from the GitHub page. The code for this graph is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing) (references an earlier GitHub page from the project). Following various tutorials, we decided to utilize several libraries to construct our graphs. The first was `os`, which allowed us to access the dataset via the GitHub page.
 
 ```python
 if not os.path.exists("cs61"):
