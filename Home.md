@@ -2,6 +2,20 @@
 
 For our project, we chose to explore California house data by block. We used data from Kaggle (the full dataset is linked [here](https://www.kaggle.com/datasets/shibumohapatra/house-price)). Throughout our project, we learned a lot about how to use a database in various new ways: performing analytics, creating maps, running complex queries, and using various coding languages to enhance our project. For our final milestone, we used React to construct our page, as well as Python to perform analytics. Our final project page holds an interactive map the user can use to visualize California housing information. They can filter by various attributes from our dataset, such as median house value and ocean proximity. The user can also filter by areas in California (Northern, Central, and Southern) for ease of viewing. Our web page also features an analytical section which highlights our findings from our graphical analysis process. 
 
+# Dataset Information 
+
+Our full dataset, acquired from Kaggle, is linked [here](https://www.kaggle.com/datasets/shibumohapatra/house-price). The data features the following information:
+
+* `longitude`: Longitude value for the block in California, USA
+* `latitude`: Latitude value for the block in California, USA
+* `housing_median_age`: Median age of the house in the block
+* `total_rooms`: Count of the total number of rooms (excluding bedrooms) in all houses in the block
+* `total_bedrooms`:  Count of the total number of bedrooms in all houses in the block
+* `population`:  Count of the total number of population in the block
+* `households`: Count of the total number of households in the block
+* `median_income`: Median of the total household income of all the houses in the block
+* `ocean_proximity`: Type of the landscape of the block [ Unique Values : 'NEAR BAY', '<1H OCEAN', 'INLAND', 'NEAR OCEAN', 'ISLAND' 
+* `median_house_value`: Median of the household prices of all the houses in the block
 
 
 # **Milestone 1**
