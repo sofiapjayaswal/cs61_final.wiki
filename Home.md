@@ -106,3 +106,14 @@ The map provided an interesting complement to our graphical results from Graph #
 
 <img width="558" alt="Screenshot 2023-08-25 at 11 45 59 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/2147e284-d058-49ea-ae2d-f3be8f31619c">
 
+# References 
+
+[Folium documentation](https://python-visualization.github.io/folium/)
+
+[MatPlotLib documentation](https://matplotlib.org/3.1.1/api/_as_gen/matplotlib.pyplot.html) 
+
+[Pandas Library Documentation ](https://pandas.pydata.org/docs/)
+
+[Understanding how to read a CSV from GitHub ](https://www.skytowner.com/explore/reading_data_from_github_in_pandas)
+
+[Seaborn Library Documentation ](https://seaborn.pydata.org)
