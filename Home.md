@@ -1,0 +1,108 @@
+# **Milestone 1**
+
+Dataset chosen: [Link to dataset](https://www.kaggle.com/datasets/shibumohapatra/house-price)
+
+**File:**
+[cs61FinalDataset.csv](https://github.com/sofiapjayaswal/cs61/files/12166481/cs61FinalDataset.csv)
+
+**Example Questions**
+1. Does ocean proximity or total rooms/bedrooms play a more significant role in the house value? Or are ocean proximity and total rooms/bedrooms directly related (are bigger houses located closer by the ocean)?
+
+2. In comparing the age of houses and total rooms, what relationship can we draw between the decade houses are built versus the size of the building?
+
+3. What conclusions can we draw in analyzing total rooms and bedrooms, number of households on the block, and median income? Does this show that richer neighborhoods have less houses because they are larger?
+
+4. What is the average population density (households per person) of blocks in California? Do more wealthy neighborhoods have a lower population density?
+
+# **Milestone 2**
+
+**ERD screenshot:**. 
+
+<img width="955" alt="Screenshot 2023-08-06 at 10 05 44 PM" src="https://github.com/sofiapjayaswal/cs61/assets/98844602/a7d703e8-dd5d-47d7-bd65-a005c8d1fb0c">
+
+**[Link to .mwb file (in repository)](https://github.com/sofiapjayaswal/cs61/blob/main/CS61_ERD_final_proj.mwb)**
+
+**[Link to Database Build Plan](https://docs.google.com/document/d/1KPR8x_DBeQ9ceZjI3WD39Y_bEyNVy_VtZFfkqS-1o1I/edit?usp=sharing)**
+
+# Milestone 3
+[Link to script](https://github.com/sofiapjayaswal/cs61/blob/main/milestone3_script.sql)
+
+## Task 1: Create schema of the database (DDL)
+
+Screenshots:
+
+<img width="220" alt="Screenshot 2023-08-14 at 9 38 55 PM" src="https://github.com/sofiapjayaswal/cs61/assets/98844602/ff601996-165e-4638-85c6-505b2d0cb2f7">. 
+
+<img width="908" alt="Screenshot 2023-08-14 at 9 39 39 PM" src="https://github.com/sofiapjayaswal/cs61/assets/98844602/3af27ae6-dbc8-44b2-ba68-dad5e798dabd">
+
+## Task 2: Import data into database
+
+
+Our first step in constructing our database was downloading the csv from Kaggle, the online data site we used. Next, we cleaned up the dataset in excel. We filled in missing values (which were present in the total_bedrooms column) by taking the mean of the rest of the column as this was how the provider of the data on Kaggle recommends to do. From there, we uploaded the entire csv to mySQL using the command `LOAD DATA LOCAL INFILE <the path to the csv>`. We also had to set configurations correctly on mySQL using the `SET GLOBAL local_infile = 1;` command to allow access to local files. From there, we used queries with INSERT statements to insert columns from the table containing all of the table to smaller subtables. After all the data was distributed properly into the proper tables holding the correct attributes, we dropped the main table which had been holding the entire dataset.  
+
+We had initially attempted to decompose the data into individual csv files prior to uploading them to mySQL, however we encountered errors in relation to foreign key creation and data population. Furthermore, we had initially set latitude and longitude as the primary keys for all the tables, but when we inserted the data from the csv file into mySQL, we received warnings that there were duplicate latitude and longitude pairs and therefore, they could not be used as a composite unique identifier. In response to this error we found, we added an auto incremented attribute called `block_id` which functions as the primary key in every table. Block_location is the parent table and the other tables reference block_id as a foreign key.
+
+## Task 3: Execute SQL Queries
+
+**Question:** What is the average population density (households per person) of blocks in California? Do more wealthy neighborhoods have a lower population density?
+
+**Query:**
+
+<img width="726" alt="Screenshot 2023-08-14 at 9 41 19 PM" src="https://github.com/sofiapjayaswal/cs61/assets/98844602/9914a9a1-bd6d-48e5-a87e-c8c33c1650eb">
+
+**Results:**
+
+<img width="311" alt="Screenshot 2023-08-14 at 9 41 31 PM" src="https://github.com/sofiapjayaswal/cs61/assets/98844602/38bc106b-6408-4d17-96cc-f4f8ba226fed">
+
+These results do not indicate a clear correlation between population density (determined by households divided by population) and wealth in California blocks. As the population density increases, no clear trend can be observed in terms of the median income decreasing. That said, one can see at times that there is some correlation as seen in the first entry that the block with the smallest population density has a high median income.
+
+
+# **Milestone 4**
+
+## Analysis of Dataset
+
+### Process (Graph #1):
+
+To analyze our database, we knew we wanted to create graphs and correlation charts to visualize relationships. Specifically, we decided to examine housing prices, house age, and ocean proximity. The first query we chose to plot was from `Milestone 1`:
+
+> In comparing the age of houses and total rooms, what relationship can we draw between the decade houses are built versus the size of the building?
+
+To do this, we chose to use a Google Colab notebook with Python code structure. Typically, we intended to use VS Code for this section, however were faced with difficulty when trying to grab the data from the GitHub page. The code for this query is linked here. **ADD LINK**. Following various tutorials, we decided to utilize several libraries to construct our graphs. The first was `os`, which allowed us to access the dataset via the GitHub page. At first, we attempted to grab the data from the path on our computers, however ran into loading issues due to the size of our data. Next, we used the `pandas` library to read the data from the csv. Next, we had to figure out how to get the decade from the `housing_median_age` column. This column holds how many years ago the houses on the block were built, on average. Thus, we deducted that if the house was 40 years old we could take the (housing_median_age // 10) * 10 to group these houses together by decade. For each group (decade), the code then calculates the average number of `total rooms` and the average number of `total bedrooms`. In our dataset, `total_rooms` refers to the total number of rooms (excluding bedrooms) in all houses in the blocks, and 
+`total_bedrooms` refers to the total number of bedrooms in all houses in the block. This was a challenging point in the code as we were initially unsure how to take the average of just a specific decade rather than all of the data. Next, we mapped the decade to the age. For instance, if a house was 40 years old, it was mapped to be in the 1980s. Next, we moved on to the actual plotting and visualization. For this, we imported the pyplot module from the matplotlib library (following documentation found [here](https://matplotlib.org/stable/tutorials/introductory/pyplot.html)) to create the graphs. We plotted the rooms on the block on the y-axis and the decade on the x-axis. 
+
+<img width="887" alt="Screenshot 2023-08-25 at 11 47 36 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/8d23ac22-3c13-41eb-b83c-60e1e8604bbc">
+
+
+### Graph Analysis
+
+There is a clear relationship present from the graph: as time progresses, more rooms arise on the block. Both total rooms and total bedrooms show this relationship (visible by the upward motion of the lines). This correlation makes sense when you look at the population of California from 1970-current (see graph below from this [source](https://www.macrotrends.net/states/california/population)). It makes sense that as the population increases, more housing needs to be provided to accommodate the influx of people. As more housing is generated, more rooms are constructed. 
+
+<img width="976" alt="Screenshot 2023-08-25 at 10 57 15 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/5fd476e6-8245-4ce2-b898-cde5a0a4715f">
+
+### Process (Graph #2):
+
+Next, we decided to look at how ocean proximity affects housing prices. This graph was inspired from one of our queries from `Milestone 1`: 
+
+> Does ocean proximity or total rooms/bedrooms play a more significant role in the house value? Or are ocean proximity and total rooms/bedrooms directly related (are bigger houses located closer by the ocean)?
+
+We followed the same process described in the first graph to access the dataset. We then took the median of each option in the `median_housing_value` column (<1hr ocean, inland, island, near bay, near ocean). We then plotted the median house value on the y-axis and the ocean proximity on the x-axis. We chose to utilize a bar chart for easy visualization. 
+
+<img width="915" alt="Screenshot 2023-08-25 at 11 46 49 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/4b5849e5-aa78-40a6-a2ef-9d4beaca8dbe">
+
+
+### Graph Analysis
+
+We were relatively surprised by the results of the graph. Our initial thought would be that the `near ocean` section would be th most expensive, however the `island` section was. This makes sense, however, when you factor in islands such as Catalina Island which is notorious for its expensive real estate. The `inland` section was the least expensive, which followed our predictions. 
+
+### Process (Map Visualization):
+
+During our research of various libraries to improve our visualizations, we found one called folium. [Folium](https://python-visualization.github.io/folium/modules.html) allows users to make interactive maps from their datasets. There were several other map visualization tools we attempted to use but Folium proved to be the most intuitive and have the most documentation. We access our data in the same way we did in the previous graph creation. We first used the `folium.Map()` function to create the map. This function took the approximate center of California (as coordinates), and the zoom setting which fit the state onto the screen. An issue we ran into was the size of our data. We were getting overflow errors when we tried to use the entire dataset, so we modulated down to 9,000 entries. This still provides an interesting and robust visualization of the data. We next looked specifically at the `median_housing_price` column, and set the color of the points depending on how expensive the houses were. We next used the `folium.CircleMarker()` function to plot the points. 
+
+<img width="951" alt="Screenshot 2023-08-25 at 11 45 00 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/53530506-f631-4132-ac05-354625ce6f65">
+
+### Map Analysis
+
+The map provided an interesting complement to our graphical results from Graph #2. Many of the more inland housing blocks are colored purple (<100,000 in median value), which supported our graphical results. Homes in Newport Beach and Beverly Hills predominantly fall within the higher-priced brackets, reflecting the premium real estate trends associated with these locations. 
+
+<img width="558" alt="Screenshot 2023-08-25 at 11 45 59 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/2147e284-d058-49ea-ae2d-f3be8f31619c">
+
