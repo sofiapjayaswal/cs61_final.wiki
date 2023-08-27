@@ -87,7 +87,20 @@ To analyze our database, we knew we wanted to create graphs and correlation char
 
 > In comparing the age of houses and total rooms, what relationship can we draw between the decade houses are built versus the size of the building?
 
-To do this, we chose to use a Google Colab notebook with Python code structure. Typically, we intended to use VS Code for this section, however were faced with difficulty when trying to grab the data from the GitHub page. The code for this graph is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing). Following various tutorials, we decided to utilize several libraries to construct our graphs. The first was `os`, which allowed us to access the dataset via the GitHub page. At first, we attempted to grab the data from the path on our computers, however ran into loading issues due to the size of our data. Next, we used the `pandas` library to read the data from the csv. Next, we had to figure out how to get the decade from the `housing_median_age` column. This column holds how many years ago the houses on the block were built, on average. Thus, we deducted that if the house was 40 years old we could take the (housing_median_age // 10) * 10 to group these houses together by decade. For each group (decade), the code then calculates the average number of `total rooms` and the average number of `total bedrooms`. In our dataset, `total_rooms` refers to the total number of rooms (excluding bedrooms) in all houses in the blocks, and 
+To do this, we chose to use a Google Colab notebook with Python code structure. Typically, we intended to use VS Code for this section, however were faced with difficulty when trying to grab the data from the GitHub page. The code for this graph is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing). Following various tutorials, we decided to utilize several libraries to construct our graphs. The first was `os`, which allowed us to access the dataset via the GitHub page.
+
+```python
+if not os.path.exists("cs61"):
+    !git clone https://github.com/sofiapjayaswal/cs61.git 
+```
+
+ At first, we attempted to grab the data from the path on our computers, however ran into loading issues due to the size of our data. Next, we used the `pandas` library to read the data from the csv. 
+
+```python
+data_read = p.read_csv("cs61/dataset_61.csv")
+```
+
+Next, we had to figure out how to get the decade from the `housing_median_age` column. This column holds how many years ago the houses on the block were built, on average. Thus, we deducted that if the house was 40 years old we could take the (housing_median_age // 10) * 10 to group these houses together by decade. For each group (decade), the code then calculates the average number of `total rooms` and the average number of `total bedrooms`. In our dataset, `total_rooms` refers to the total number of rooms (excluding bedrooms) in all houses in the blocks, and 
 `total_bedrooms` refers to the total number of bedrooms in all houses in the block. This was a challenging point in the code as we were initially unsure how to take the average of just a specific decade rather than all of the data. Next, we mapped the decade to the age. For instance, if a house was 40 years old, it was mapped to be in the 1980s. Next, we moved on to the actual plotting and visualization. For this, we imported the pyplot module from the matplotlib library (following documentation found [here](https://matplotlib.org/stable/tutorials/introductory/pyplot.html)) to create the graphs. We plotted the rooms on the block on the y-axis and the decade on the x-axis. 
 
 <img width="887" alt="Screenshot 2023-08-25 at 11 47 36 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/8d23ac22-3c13-41eb-b83c-60e1e8604bbc">
@@ -116,7 +129,13 @@ We were relatively surprised by the results of the graph. Our initial thought wo
 
 ### Map Visualization Process
 
-During our research of various libraries to improve our visualizations, we found one called folium. [Folium](https://python-visualization.github.io/folium/modules.html) allows users to make interactive maps from their datasets. There were several other map visualization tools we attempted to use but Folium proved to be the most intuitive and have the most documentation. We access our data in the same way we did in the previous graph creation. We first used the `folium.Map()` function to create the map. This function took the approximate center of California (as coordinates), and the zoom setting which fit the state onto the screen. An issue we ran into was the size of our data. We were getting overflow errors when we tried to use the entire dataset, so we modulated down to 9,000 entries. This still provides an interesting and robust visualization of the data. We next looked specifically at the `median_housing_price` column, and set the color of the points depending on how expensive the houses were. We next used the `folium.CircleMarker()` function to plot the points. The code for this map is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing).
+During our research of various libraries to improve our visualizations, we found one called folium. [Folium](https://python-visualization.github.io/folium/modules.html) allows users to make interactive maps from their datasets. There were several other map visualization tools we attempted to use but Folium proved to be the most intuitive and have the most documentation. We access our data in the same way we did in the previous graph creation. We first used the `folium.Map()` function to create the map. 
+
+```python
+california_map = folium.Map(location=[36.7783, -119.4179], zoom_start=6)
+```
+
+This function took the approximate center of California (as coordinates), and the zoom setting which fit the state onto the screen. An issue we ran into was the size of our data. We were getting overflow errors when we tried to use the entire dataset, so we modulated down to 9,000 entries. This still provides an interesting and robust visualization of the data. We next looked specifically at the `median_housing_price` column, and set the color of the points depending on how expensive the houses were. We next used the `folium.CircleMarker()` function to plot the points. The code for this map is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing).
 
 <img width="951" alt="Screenshot 2023-08-25 at 11 45 00 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/53530506-f631-4132-ac05-354625ce6f65">
 
