@@ -120,3 +120,18 @@ The map provided an interesting complement to our graphical results from Graph #
 
 [Understanding how to group data in Pandas library ](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html)
 
+[Understanding how to use SSH to access MySQL](https://medium.com/@devontem/nodejs-express-using-ssh-to-access-mysql-remotely-60372832dd08)
+
+[Using @react-google-maps/api](https://codesandbox.io/s/react-google-mapsapi-multiple-markers-infowindow-h6vlq?file=/src/Map.js)
+
+[Using Google Maps with React ](https://medium.com/@morgannegagne/google-maps-with-react-951c12b723ad)  
+
+[Using Google Maps with React (more info) ](https://dev.to/thomasledoux1/easy-way-to-integrate-google-maps-in-react-1j6j)
+
+[React-modal information ](https://www.npmjs.com/package/react-modal)
+
+[Deploying A React, Express, MySQL Website Tutorial](https://www.youtube.com/watch?v=lwOsI8LtVEQ)
+
+
+
+
