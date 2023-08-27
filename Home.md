@@ -117,3 +117,6 @@ The map provided an interesting complement to our graphical results from Graph #
 [Understanding how to read a CSV from GitHub ](https://www.skytowner.com/explore/reading_data_from_github_in_pandas)
 
 [Seaborn Library Documentation ](https://seaborn.pydata.org)
+
+[Understanding how to group data in Pandas library ](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html)
+
