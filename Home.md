@@ -137,6 +137,20 @@ california_map = folium.Map(location=[36.7783, -119.4179], zoom_start=6)
 
 This function took the approximate center of California (as coordinates), and the zoom setting which fit the state onto the screen. An issue we ran into was the size of our data. We were getting overflow errors when we tried to use the entire dataset, so we modulated down to 9,000 entries. This still provides an interesting and robust visualization of the data. We next looked specifically at the `median_housing_price` column, and set the color of the points depending on how expensive the houses were. We next used the `folium.CircleMarker()` function to plot the points. The code for this map is linked [here](https://colab.research.google.com/drive/12JzOhJDIA2z4OqKoCXC_UrYxwxjRjwsj?usp=sharing).
 
+Our map displays the `median_house_value` (median of the household prices of all the houses in the block). The colors indicate which price sector the block falls into. Houses under $100,000 are colored green, houses between $100,000 to $500,000 are colored purple, houses between $500,000 and $1,000,000 are red, and houses over $1,000,000 are colored blue. The code for the colors is shown here:
+
+```python
+for _, row in data.iterrows():
+    if row['median_house_value'] < 100000:
+        color = 'green'
+    elif row['median_house_value'] > 100000 and row['median_house_value'] < 500000:
+        color = 'purple'
+    elif row['median_house_value'] > 500000 and row['median_house_value'] < 1000000:
+        color = 'red'
+    else:
+        color = 'blue'
+```
+
 <img width="951" alt="Screenshot 2023-08-25 at 11 45 00 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/53530506-f631-4132-ac05-354625ce6f65">
 
 **Map Analysis**
