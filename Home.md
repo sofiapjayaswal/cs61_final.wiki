@@ -188,13 +188,15 @@ The map provided an interesting complement to our graphical results from Graph #
 
 # Queries 
 
-**Query: ** 
+**Query:**
+
 <img width="697" alt="Screenshot 2023-08-27 at 9 37 45 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/7ede1276-8af7-4cf7-b93e-ae2ce68d52e2">
 
 
-**Results: **
+**Results:**
 
 <img width="380" alt="Screenshot 2023-08-27 at 9 38 04 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3a22f7a3-210a-4bd6-8649-552920cd81ce">
+
 
 **Query:**
 
@@ -203,15 +205,18 @@ The map provided an interesting complement to our graphical results from Graph #
 
 **Results: **
 
+
 <img width="386" alt="Screenshot 2023-08-27 at 9 48 38 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/67e02467-b0a3-427b-8b42-3984f2b02576">
 
 
 **Query:**
 
+
 <img width="777" alt="Screenshot 2023-08-27 at 9 55 50 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3d2b4131-d99b-4cac-9f6c-a1919df537a8">
 
 
 **Results: **
+
 
 <img width="625" alt="Screenshot 2023-08-27 at 9 56 52 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/03f2b737-edcd-4ac6-a2b3-2b039bf2157f">
 
@@ -224,6 +229,7 @@ The map provided an interesting complement to our graphical results from Graph #
 
 
 **Results: **
+
 
 This query correlates directly with our Graph #2. The output shows the ocean proximity categories, in order from most expensive (Island) to least expensive (Inland). 
 
