@@ -188,17 +188,23 @@ The map provided an interesting complement to our graphical results from Graph #
 
 # Queries 
 
-**Query:**
+**Query #1:**
 
 <img width="697" alt="Screenshot 2023-08-27 at 9 37 45 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/7ede1276-8af7-4cf7-b93e-ae2ce68d52e2">
 
 
+
 **Results:**
+
+This query examines population density. To find the population density of blocks in California, we did households divided by population. We then joined the financial info table with the block size table to have access to median income information. As is displayed in the graph below, there is no clear correlation between population density and median income. 
 
 <img width="380" alt="Screenshot 2023-08-27 at 9 38 04 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3a22f7a3-210a-4bd6-8649-552920cd81ce">
 
+<img width="1148" alt="Screenshot 2023-08-27 at 10 20 29 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/a3c4a143-16f3-4e03-aaf8-cfb58cf1827f">
 
-**Query:**
+
+
+**Query #2:**
 
 <img width="899" alt="Screenshot 2023-08-27 at 9 48 11 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/dd840528-a961-4c22-b82f-e7c6de67356b">
 
@@ -209,7 +215,7 @@ The map provided an interesting complement to our graphical results from Graph #
 <img width="386" alt="Screenshot 2023-08-27 at 9 48 38 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/67e02467-b0a3-427b-8b42-3984f2b02576">
 
 
-**Query:**
+**Query #3:**
 
 
 <img width="777" alt="Screenshot 2023-08-27 at 9 55 50 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3d2b4131-d99b-4cac-9f6c-a1919df537a8">
@@ -222,7 +228,7 @@ The map provided an interesting complement to our graphical results from Graph #
 
 
 
-**Query:**
+**Query #4:**
 
 <img width="859" alt="Screenshot 2023-08-27 at 10 06 03 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/2a02645f-aac3-45bb-9538-8db35409313a">
 
