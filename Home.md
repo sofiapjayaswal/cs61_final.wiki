@@ -1,6 +1,6 @@
 # Project Summary 
 
-For our project, we chose to explore California house data by block. We used data from Kaggle (the full dataset is linked [here](https://www.kaggle.com/datasets/shibumohapatra/house-price)). Throughout our project, we learned a lot about how to use a database in various new ways: performing analytics, creating maps, running complex queries, and using various coding languages to enhance our project. For our final milestone, we used React to construct our page, as well as Python to perform analytics. Our final project page holds an interactive map the user can use to visualize California housing information. They can filter by various attributes from our dataset, such as median house value and ocean proximity. The user can also filter by areas in California (Northern, Central, and Southern) for ease of viewing. Our web page also features an analytical section which highlights our findings from our graphical analysis process. 
+For our project, we chose to explore California house data by block. We used data from Kaggle (the full dataset is linked [here](https://www.kaggle.com/datasets/shibumohapatra/house-price)). Throughout our project, we learned a lot about how to use a database in various new ways: performing analytics, creating maps, running complex queries, and using various coding languages to enhance our project. For our final milestone, we completed the project enhancements section (Task 2) via an interactive webpage as well as graphs and visualizations. We completed the query analysis (Task 1) via mySQL (featured on Queries section of our wiki). We used React to construct our page, as well as Python to perform analytics. Our final project page holds an interactive map the user can use to visualize California housing information. They can filter by various attributes from our dataset, such as median house value and ocean proximity. The user can also filter by areas in California (Northern, Central, and Southern) for ease of viewing. Our web page also features an analytical section which highlights our findings from our graphical analysis process. 
 
 # Dataset Information 
 
@@ -79,7 +79,7 @@ These results do not indicate a clear correlation between population density (de
 
 # **Milestone 4**
 
-## Analysis of Dataset (Task 2)
+## Analysis and Visualization of Dataset 
 
 ### Graph #1 Process
 
@@ -159,6 +159,72 @@ The map provided an interesting complement to our graphical results from Graph #
 
 <img width="558" alt="Screenshot 2023-08-25 at 11 45 59 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/2147e284-d058-49ea-ae2d-f3be8f31619c">
 
+# Queries 
+
+**Query #1:**
+
+
+<img width="697" alt="Screenshot 2023-08-27 at 9 37 45 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/7ede1276-8af7-4cf7-b93e-ae2ce68d52e2">
+
+
+
+**Results:**
+
+
+This query examines population density. To find the population density of blocks in California, we did households divided by population. We then joined the financial info table with the block size table to have access to median income information. As is displayed in the graph below, there is no clear correlation between population density and median income. 
+
+<img width="380" alt="Screenshot 2023-08-27 at 9 38 04 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3a22f7a3-210a-4bd6-8649-552920cd81ce">
+
+<img width="1148" alt="Screenshot 2023-08-27 at 10 20 29 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/a3c4a143-16f3-4e03-aaf8-cfb58cf1827f">
+
+
+
+**Query #2:**
+
+
+<img width="899" alt="Screenshot 2023-08-27 at 9 48 11 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/dd840528-a961-4c22-b82f-e7c6de67356b">
+
+
+**Results:**
+
+
+This query correlates directly with the visualization we conducted for Graph #1 from the prior section. 
+
+
+<img width="386" alt="Screenshot 2023-08-27 at 9 48 38 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/67e02467-b0a3-427b-8b42-3984f2b02576">
+
+
+**Query #3:**
+
+
+<img width="777" alt="Screenshot 2023-08-27 at 9 55 50 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3d2b4131-d99b-4cac-9f6c-a1919df537a8">
+
+
+**Results:**
+
+The graph below displays the relationship between the average number of rooms per household and median income. As is displayed by the graph, there is no clear relationship between the two. Our initial prediction was that a higher median income would correlate with more rooms per household, but this was not clearly shown by the graphical results. 
+
+
+<img width="625" alt="Screenshot 2023-08-27 at 9 56 52 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/03f2b737-edcd-4ac6-a2b3-2b039bf2157f">
+<img width="800" alt="Screenshot 2023-08-28 at 11 41 47 AM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/964f7d71-830a-4e45-9a82-09797e7bfd82">
+
+
+
+
+
+**Query #4:**
+
+<img width="859" alt="Screenshot 2023-08-27 at 10 06 03 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/2a02645f-aac3-45bb-9538-8db35409313a">
+
+
+
+**Results:**
+
+
+This query correlates directly with our Graph #2. The output shows the ocean proximity categories, in order from most expensive (Island) to least expensive (Inland). 
+
+<img width="325" alt="Screenshot 2023-08-27 at 10 06 14 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/d45933ca-8c6c-43d9-9e01-9bf3523cab3a">
+
 # References 
 
 [Folium documentation](https://python-visualization.github.io/folium/)
@@ -186,60 +252,7 @@ The map provided an interesting complement to our graphical results from Graph #
 [Deploying A React, Express, MySQL Website Tutorial](https://www.youtube.com/watch?v=lwOsI8LtVEQ)
 
 
-# Queries 
 
-**Query #1:**
-
-<img width="697" alt="Screenshot 2023-08-27 at 9 37 45 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/7ede1276-8af7-4cf7-b93e-ae2ce68d52e2">
-
-
-
-**Results:**
-
-This query examines population density. To find the population density of blocks in California, we did households divided by population. We then joined the financial info table with the block size table to have access to median income information. As is displayed in the graph below, there is no clear correlation between population density and median income. 
-
-<img width="380" alt="Screenshot 2023-08-27 at 9 38 04 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3a22f7a3-210a-4bd6-8649-552920cd81ce">
-
-<img width="1148" alt="Screenshot 2023-08-27 at 10 20 29 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/a3c4a143-16f3-4e03-aaf8-cfb58cf1827f">
-
-
-
-**Query #2:**
-
-<img width="899" alt="Screenshot 2023-08-27 at 9 48 11 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/dd840528-a961-4c22-b82f-e7c6de67356b">
-
-
-**Results:**
-
-
-<img width="386" alt="Screenshot 2023-08-27 at 9 48 38 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/67e02467-b0a3-427b-8b42-3984f2b02576">
-
-
-**Query #3:**
-
-
-<img width="777" alt="Screenshot 2023-08-27 at 9 55 50 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/3d2b4131-d99b-4cac-9f6c-a1919df537a8">
-
-
-**Results:**
-
-
-<img width="625" alt="Screenshot 2023-08-27 at 9 56 52 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/03f2b737-edcd-4ac6-a2b3-2b039bf2157f">
-
-
-
-**Query #4:**
-
-<img width="859" alt="Screenshot 2023-08-27 at 10 06 03 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/2a02645f-aac3-45bb-9538-8db35409313a">
-
-
-
-**Results:**
-
-
-This query correlates directly with our Graph #2. The output shows the ocean proximity categories, in order from most expensive (Island) to least expensive (Inland). 
-
-<img width="325" alt="Screenshot 2023-08-27 at 10 06 14 PM" src="https://github.com/sofiapjayaswal/cs61_final/assets/113393291/d45933ca-8c6c-43d9-9e01-9bf3523cab3a">
 
 
 
