@@ -80,11 +80,11 @@ These results do not indicate a clear correlation between population density (de
 # **Milestone 4**
 ## **Task 1: Database Features and Enhancements** 
 
-## [Front End Website](https://cs61-final-frontend.onrender.com/query)
+### [Front End Website](https://cs61-final-frontend.onrender.com/query)
 
-## Analysis and Visualization of Dataset 
+### Analysis and Visualization of Dataset 
 
-### Graph #1 Process
+#### Graph #1 Process
 
 To analyze our database, we knew we wanted to create graphs and correlation charts to visualize relationships. Specifically, we decided to examine housing prices, house age, and ocean proximity. The first query we chose to plot was from `Milestone 1`:
 
@@ -115,7 +115,7 @@ There is a clear relationship present from the graph: as time progresses, more r
 
 <img width="976" alt="Screenshot 2023-08-25 at 10 57 15 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/5fd476e6-8245-4ce2-b898-cde5a0a4715f">
 
-### Graph #2 Process
+#### Graph #2 Process
 
 Next, we decided to look at how ocean proximity affects housing prices: 
 
@@ -130,7 +130,7 @@ We followed the same process described in the first graph to access the dataset.
 
 We were relatively surprised by the results of the graph. Our initial thought would be that the `near ocean` section would be the most expensive, however the `island` section was. This makes sense, however, when you factor in islands such as Catalina Island which is notorious for its expensive real estate. The `inland` section was the least expensive, which followed our predictions. 
 
-### Map Visualization Process
+#### Map Visualization Process
 
 During our research of various libraries to improve our visualizations, we found one called folium. [Folium](https://python-visualization.github.io/folium/modules.html) allows users to make interactive maps from their datasets. There were several other map visualization tools we attempted to use but Folium proved to be the most intuitive and have the most documentation. We access our data in the same way we did in the previous graph creation. We first used the `folium.Map()` function to create the map. 
 
@@ -162,7 +162,7 @@ The map provided an interesting complement to our graphical results from Graph #
 
 <img width="558" alt="Screenshot 2023-08-25 at 11 45 59 AM" src="https://github.com/sofiapjayaswal/cs61/assets/113393291/2147e284-d058-49ea-ae2d-f3be8f31619c">
 
-# Queries 
+## Task 2: Queries 
 
 **Query #1:**
 
