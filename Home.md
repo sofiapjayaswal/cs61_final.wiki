@@ -80,7 +80,17 @@ These results do not indicate a clear correlation between population density (de
 # **Milestone 4**
 ## **Task 1: Database Features and Enhancements** 
 
-### [Front End Website](https://cs61-final-frontend.onrender.com/query)
+### [Client Website](https://cs61-final-frontend.onrender.com/query)
+One feature we implemented was a React client interface website where the user can examine visualizations as well as make their own queries and view results on an interactive map. Initially, we began implementing this on [this repo](https://github.com/sofiapjayaswal/cs61) using a Vite starterpack I (Sofia) had built in COSC052. However, after trying to complete some tutorials, we found ourselves running into issues related to the starter pack so we decided to create a new repository and use [create-react-app](https://create-react-app.dev/).
+
+The first step we took was running our database on an EC2 instance so the database could be accessed remotely. We followed [this tutorial](https://towardsdatascience.com/running-mysql-databases-on-aws-ec2-a-tutorial-for-beginners-4301faa0c247) to do so. We then connected the instance to MySql Workbench so we could run the script we created in Milestone 3 to create our database. 
+The next step in deploying this web application was connecting our MySQL database to the website, which took many attempts. At first, we looked into PHP, following this [tutorial](https://www.youtube.com/watch?v=PofrPbGcXV0). However, after completing the tutorial it did not connect properly to our database because of how we need to first SSH into the database EC2 instance and then connect to the database. So next wee attempted to follow [this tutorial](https://www.youtube.com/watch?v=lwOsI8LtVEQ). However, we ran into problems with Heroku and having to pay to host our database there. Finally, we came across [this guide](https://medium.com/@devontem/nodejs-express-using-ssh-to-access-mysql-remotely-60372832dd08) on how to create an SSH tunnel to then connect to mySQL. We had to update the code with the correct configurations for our EC2 instance and mySQL database. After reconfiguring the code many times and fixing bugs, we eventually were able to successfully connect our backend to the database.
+
+Next, we implemented the interactive Google Map into the frontend using [@react-google-maps/api](https://www.npmjs.com/package/@react-google-maps/api). We followed these tutorials/references: https://medium.com/@morgannegagne/google-maps-with-react-951c12b723ad, https://dev.to/thomasledoux1/easy-way-to-integrate-google-maps-in-react-1j6j, and https://codesandbox.io/s/react-google-mapsapi-multiple-markers-infowindow-h6vlq?file=/src/Map.js. We ran into some issues with how to incorporate our API key correctly without exposing it to git but eventually found that a hidden .env file worked. 
+
+After getting the map correctly loaded, we set up the connection between the frontend and backend by using axios in the frontend and creating an Express router in the backend. Axios would make a GET request to the route set up in the backend, requesting information. We first set this up without implementing the filters to get it working. At first, we set it up so as soon as the user pressed on the explore page, a GET request for all latitudes and longitudes was made to the backend and then all (latitude, longitude) pairs are sent back to create a marker for each pair on the map. Since, there were so many data points in our database, we decided to implement lazy loading so only the closest 1000 pairs were rendered as markers on the map.
+
+Then we implemented modals that appear when markers are clicked to show information sent from the database using [react-modal](https://www.npmjs.com/package/react-modal). Lastly, we implemented filter dropdowns following [this tutorial](https://blog.logrocket.com/customize-reusable-react-dropdown-menu-component/). The filters were then sent as parameters in the GET request URL to the backend and the queries made to the database were based on the parameters.
 
 ### Analysis and Visualization of Dataset 
 
@@ -253,6 +263,10 @@ This query correlates directly with our Graph #2. The output shows the ocean pro
 [React-modal information ](https://www.npmjs.com/package/react-modal)
 
 [Deploying A React, Express, MySQL Website Tutorial](https://www.youtube.com/watch?v=lwOsI8LtVEQ)
+
+[Running MySQL Databases on AWS EC2 — A Tutorial for Beginners](https://towardsdatascience.com/running-mysql-databases-on-aws-ec2-a-tutorial-for-beginners-4301faa0c247)
+
+[PHP Google Maps MySql Tutorial](https://www.youtube.com/watch?v=PofrPbGcXV0)
 
 
 
