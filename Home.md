@@ -128,7 +128,7 @@ We followed the same process described in the first graph to access the dataset.
 
 **Graph Analysis**
 
-We were relatively surprised by the results of the graph. Our initial thought would be that the `near ocean` section would be th most expensive, however the `island` section was. This makes sense, however, when you factor in islands such as Catalina Island which is notorious for its expensive real estate. The `inland` section was the least expensive, which followed our predictions. 
+We were relatively surprised by the results of the graph. Our initial thought would be that the `near ocean` section would be the most expensive, however the `island` section was. This makes sense, however, when you factor in islands such as Catalina Island which is notorious for its expensive real estate. The `inland` section was the least expensive, which followed our predictions. 
 
 ### Map Visualization Process
 
